@@ -1,0 +1,92 @@
+/* AIAssistant.css */
+.ai-assistant-container {
+  min-height: 100vh;
+}
+
+.ai-chat-container {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.25), 0 0 15px rgba(99, 102, 241, 0.15);
+  transform: translateZ(0) rotateX(0deg) rotateY(0deg);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.ai-chat-container:hover {
+  box-shadow: 0 35px 60px -15px rgba(79, 70, 229, 0.35);
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.8s ease-out forwards;
+}
+
+.animate-message-in {
+  animation: messageIn 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+.animate-bounce {
+  animation: bounce 0.5s infinite;
+}
+
+.animate-shake {
+  animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.dark .shadow-3xl {
+  box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.25);
+}
+
+/* 3D hover effect */
+.ai-chat-container {
+  perspective: 1000px;
+}
+
+.ai-chat-container:hover {
+  transform: translateZ(10px) rotateX(5deg) rotateY(5deg);
+}
+
+.feature-card {
+  transform-style: preserve-3d;
+  perspective: 500px;
+}
+
+.feature-card > div {
+  transform: translateZ(20px);
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover > div {
+  transform: translateZ(30px);
+}

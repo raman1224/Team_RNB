@@ -1,0 +1,115 @@
+/* 1. Import fonts MUST be at the top */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+/* 2. Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 3. Custom base styles */
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+    font-feature-settings: 'cv02','cv03','cv04','cv11';
+  }
+
+  /* Custom scrollbar (cannot use @apply here, use regular CSS) */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: #f3f4f6; /* Tailwind gray-100 */
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #9ca3af; /* Tailwind gray-400 */
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #6b7280; /* Tailwind gray-500 */
+  }
+
+  /* Focus ring helper */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-opacity-50 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-900;
+  }
+}
+
+/* 4. Component styles */
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl p-6 shadow-lg;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 text-white px-6 py-3 rounded-xl font-medium shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 focus-ring;
+  }
+
+  /* Add other buttons and cards here similarly */
+}
+
+/* 5. Utilities */
+@layer utilities {
+  .no-select {
+    user-select: none;
+  }
+
+  .rounded-4xl {
+    border-radius: 2rem;
+  }
+
+  .shadow-soft {
+    box-shadow: 0 2px 15px -3px rgba(0,0,0,0.07), 0 10px 20px -2 rgba(0,0,0,0.04);
+  }
+}
+
+/* 6. Keyframes */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px);}
+  to { opacity: 1; transform: translateX(0);}
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px);}
+  to { opacity: 1; transform: translateX(0);}
+}
+
+/* 7. Dark mode transitions */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* 8. Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* 9. High contrast / print */
+@media (prefers-contrast: high) {
+  .glass { background: rgba(255,255,255,0.9); border: 2px solid #000;}
+  .dark .glass { background: rgba(0,0,0,0.9); border: 2px solid #fff;}
+}
+@media print {
+  .no-print { display: none !important; }
+  .print-friendly { background: white !important; color: black !important; box-shadow: none !important; }
+}
